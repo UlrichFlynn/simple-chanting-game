@@ -11,7 +11,9 @@ public class MainMethodForChantingGameSteps {
         ListInterface<Integer> players = null;
         ListInterface<String> chant = null;
 
-        System.out.println("Welcome to the chanting game!");
+        System.out.println("±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±");
+        System.out.println("Welcome to the Chanting Game!");
+        System.out.println("±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±");
 
         int maxNoPlayers = 0;
         int start = 1;
@@ -54,6 +56,8 @@ public class MainMethodForChantingGameSteps {
             return start;
         }
 
+        int lastSpeakerIndex = start;
+
         for (int index = 1; index <= chant.getLength(); index++) {
             int adjustedStart = start;
             if (adjustedStart > players.getLength()) {
@@ -63,6 +67,7 @@ public class MainMethodForChantingGameSteps {
             int currentPlayer = players.getEntry(adjustedStart);
             String currentWord = chant.getEntry(index);
             System.out.println("Player " + currentPlayer + " says: " + currentWord);
+            lastSpeakerIndex = adjustedStart;
             start = adjustedStart + 1;
         }
 
@@ -71,10 +76,15 @@ public class MainMethodForChantingGameSteps {
                 start = 1;
             }
 
-            int eliminatedPlayer = players.getEntry(start);
+            int eliminatedPlayer = players.getEntry(lastSpeakerIndex);
             String lastWord = chant.getEntry(chant.getLength());
             System.out.println("Player " + eliminatedPlayer + " says the last chant word '" + lastWord + "' and is eliminated.");
-            players.remove(start);
+            players.remove(lastSpeakerIndex);
+
+            start = lastSpeakerIndex;
+            if (start > players.getLength()) {
+                start = 1;
+            }
         }
 
         return start;

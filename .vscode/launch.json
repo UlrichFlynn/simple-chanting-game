@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Debug Chanting Game",
+      "request": "launch",
+      "mainClass": "MainMethodForChantingGameSteps",
+      "cwd": "${workspaceFolder}",
+      "classPaths": [
+        "${workspaceFolder}"
+      ]
+    }
+  ]
+}
